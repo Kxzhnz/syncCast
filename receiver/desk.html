@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncCast · Host</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+<script type="module" src="/studio.js"></script></head>
+<body data-role="host">
+<header><div class="wrap nav"><div class="brand"><img src="mark.svg" alt="">SyncCast <span>Host</span></div>
+<nav><a href="/guide" target="_blank">How it works ↗</a><span id="link" class="status">Connecting</span></nav></div></header>
+<main class="wrap">
+<div class="notice" id="notice" role="status" hidden></div>
+<div class="grid">
+<section class="source card">
+<div class="tabs" aria-label="Audio source">
+<button data-mode="test" aria-pressed="true">Test sound</button><button data-mode="file">Audio file</button>
+<button data-mode="mic">Microphone</button><button data-mode="share">Tab audio</button>
+</div>
+<div class="stage">
+<div class="kicker" id="phase">READY TO TEST</div>
+<h1 id="heading">Sound check</h1>
+<p id="explain">Listen for one short click per second on every speaker.</p>
+<div class="file" id="choose" hidden><label class="selectFile" for="file">Choose audio…</label><input type="file" id="file" accept="audio/*"><small id="track">Use audio you own or have permission to play.</small></div>
+<div id="progressBox" class="seek" hidden><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position"><span id="length">0:00</span></div>
+<div class="actions">
+<button id="play" class="mainBtn" disabled>Play test</button>
+<button id="stop" class="secondary" hidden>Stop</button>
+<span id="playingOn"></span></div>
+<canvas id="scope" width="300" height="190" aria-hidden="true"></canvas>
+</div>
+<div class="volume"><label for="master">Master volume</label><input id="master" type="range" min="0" max="100" value="55"><output for="master" id="level">55%</output></div>
+</section>
+<section class="pair card">
+<div class="line"><h2>Add a speaker</h2><button class="small" id="lock" disabled>Lock room</button></div>
+<div id="pairInfo">
+<div class="pairContent">
+<svg id="qr" role="img" aria-label="Scan to join" shape-rendering="crispEdges"><path></path></svg>
+<div class="steps"><b>1 &nbsp; Join the same Wi-Fi.</b><b>2 &nbsp; Scan with your camera.</b><b>3 &nbsp; Tap Join &amp; enable sound.</b></div>
+</div>
+<div class="manual"><div><small>Manual address</small><span id="url"></span></div><div><small>Room code</small><strong id="pin"></strong></div></div>
+</div>
+<p id="private" hidden>New speakers are blocked. Paired speakers can reconnect.</p>
+<p id="network"></p>
+</section>
+</div>
+<section class="group card">
+<div class="line"><h2>Speakers <span id="count">0</span></h2><button class="linkBtn" id="localTest">Open test speaker ↗</button></div>
+<div id="people"></div>
+<div class="meterRow"><label for="profile">Latency mode <select id="profile" disabled><option value="stable">Stable (520 ms)</option><option value="balanced">Balanced (150 ms)</option><option value="experimental">Experimental (80 ms)</option></select></label></div><div class="meterRow"><span id="stats">Waiting for the clock</span><span id="buffer"></span></div>
+</section>
+<section id="result" class="card" hidden>
+<div class="line"><h2>Sound measurement</h2><button class="small" id="closeResult">Close</button></div>
+<p id="measurement" role="status"></p>
+<div class="actions"><button class="primary" id="apply" hidden>Apply suggested delay</button>
+<button class="small" id="export" hidden>Save CSV</button></div>
+</section>
+<footer>Keep this tab open. Start at low volume. &nbsp; <span>SyncCast Lab · 0.2</span></footer>
+</main>
+<template id="row">
+<div class="speaker">
+<div class="identity"><span class="deviceIcon" aria-hidden="true"></span><div><strong class="name"></strong><small class="info"></small></div></div>
+<label class="mix"><span class="sr">Volume</span><input type="range" class="individual" min="0" max="100"><output></output></label>
+<label class="routing"><span class="sr">Channel</span><select class="route"><option>Stereo</option><option>Left</option><option>Right</option><option>Mono</option><optgroup label="5.1 only" disabled><option>Centre</option><option>LFE</option><option>Surround L</option><option>Surround R</option></optgroup></select></label>
+<label class="delay">Delay <input class="trim" type="number" min="-200" max="200" step="0.1"> ms</label>
+<div class="extras"><button class="small measure">Measure</button><button class="small remove" aria-label="Remove speaker and lock room" title="Remove and lock">×</button></div></div>
+</template>
+</body></html>

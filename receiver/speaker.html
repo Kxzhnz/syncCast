@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SyncCast · Speaker</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css">
+<script type="module" src="/app.js"></script></head>
+<body data-role="speaker"><header><div class="wrap nav"><div class="brand"><img src="mark.svg" alt="">SyncCast <span>Speaker</span></div>
+<span id="link" class="status">Offline</span></div></header>
+<main class="phone">
+<div class="notice" id="notice" role="status" hidden></div>
+<section class="join card" id="joinPanel">
+<div class="smallWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Join the room</h1>
+<p>Use this device as a speaker. Start with the volume low.</p>
+<form id="joinForm">
+<label for="name">Speaker name</label><input type="text" id="name" maxlength="22" placeholder="My phone" autocomplete="off">
+<div id="codeBox"><label for="code">Room code</label><input id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 digits on the laptop" autocomplete="off"></div>
+<button class="primary" id="join" type="submit">Join &amp; enable sound</button>
+</form></section>
+<section id="listening" class="card" hidden>
+<div class="playingCard">
+<div class="kicker" id="myName"></div>
+<h1 id="now">Ready</h1>
+<p id="detail">Press Play test on the laptop.</p>
+<button id="resume" hidden class="mainBtn">Enable sound</button>
+</div>
+<div class="below">
+<div class="volume"><label for="myVolume">My volume</label><input type="range" id="myVolume" min="0" max="100" value="85"><output id="myLevel">85%</output></div>
+<div class="line"><label for="myRoute">Channel</label><select id="myRoute"><option>Stereo</option><option>Left</option><option>Right</option><option>Mono</option><optgroup label="5.1 only" disabled><option>Centre</option><option>LFE</option><option>Surround L</option><option>Surround R</option></optgroup></select></div>
+<div class="line"><label for="myTrim">Delay (ms)</label><input type="number" id="myTrim" min="-200" max="200" step="0.1" value="0"></div>
+<small>Positive delay plays later. Negative plays earlier.</small>
+<div id="stats"></div>
+<button id="leave" class="small">Leave room</button></div>
+</section>
+<p class="footnote">Keep this page visible and the screen awake. Use the built-in speaker for the first test.</p>
+<p class="footnote" id="privacy"></p>
+</main></body></html>

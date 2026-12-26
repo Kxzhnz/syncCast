@@ -1,0 +1,11 @@
+SyncCast Lab 0.2
+Stop the old server, extract this ZIP separately, and run START.cmd.
+Reconnect phones using the new QR. Stop playback before changing Latency mode.
+Stable starts at 520 ms, Balanced at 150 ms, Experimental at 80 ms.
+These are presentation lead times, not measured physical latency. The shared
+lead adapts slowly and can increase under pressure. Calibration uses Stable
+regardless of the selected profile. Use Measure beside a phone, allow the
+laptop microphone, apply the suggestion if offered, then repeat to verify.
+Test sound and local files first. Tab audio still mutes the laptop monitor;
+original source audio is not delayed by SyncCast. No native routing change.
+17 Python and 9 JavaScript automated tests passed; physical playback untested.

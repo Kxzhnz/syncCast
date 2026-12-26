@@ -1,0 +1,38 @@
+SyncCast Lab  |  First day
+
+For now you only need your Windows laptop and the Python you already installed.
+
+1. Extract the ZIP. Keep this folder separate from your old SyncCast project.
+2. Double-click START.cmd. Leave the black window open.
+3. Turn the volume down a little. In the browser, press Play test.
+
+You should hear one short click every second. Press Stop.
+That's lesson one. The laptop is sending a sound and playing it back.
+
+When you're ready, click How it works on the host page.
+The next lesson adds your phone. You can close the guide anytime.
+
+If double-clicking doesn't work
+Open the extracted folder in VS Code, then Terminal > New Terminal. Run
+
+    python start.py
+
+If the browser does not open, copy the private host link from the black
+window into Chrome or Edge on this laptop. Keep that link private.
+To stop the room, press Ctrl+C in the black window.
+
+If the phone can't join
+Use your private home Wi-Fi on both devices. Allow Python only on private
+networks if Windows asks. Leave the firewall on. Use the phone camera to
+scan the QR, or type the Manual address in Safari and enter the room code.
+The address starting with 127.0.0.1 is for the laptop only.
+
+If the wrong Wi-Fi address appears, run ipconfig. Under Wireless LAN adapter
+Wi-Fi, find IPv4 Address. Stop the server and replace the example address here
+with yours, keeping the two dashes before ip.
+
+    python start.py --ip 192.168.1.10
+
+Default mode uses an unencrypted LAN connection. Use only test sounds or
+non-sensitive audio you are allowed to share. Never expose this port online.
+For the optional encrypted mode and more help, read README.md.

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncCast · Learn by listening</title><link rel="stylesheet" href="/site.css"><link rel="icon" href="/mark.svg"></head>
+<body><header><div class="wrap nav"><div class="brand"><img src="/mark.svg" alt="">SyncCast <span>Lab notes</span></div></div></header>
+<main class="guide">
+<h1>Learn by listening</h1>
+<p>Keep the host tab open. Try one lesson, listen to the result, then stop. You can come back whenever you like.</p>
+<details open><summary>1 &nbsp; What is a host?</summary>
+<p>A host chooses what everyone hears. A speaker plays what the host sends. Your laptop has both jobs.</p>
+<ol><li>Turn the laptop volume down a little. In the host tab press <b>Play test</b>.</li>
+<li>Listen for a short click every second. You can do this with the laptop alone.</li>
+<li>Press <b>Stop</b>. The clicks should stop.</li></ol>
+<p><b>What you proved</b> &nbsp; Python sent a sound to your browser. The tab on the laptop played it. That same sound can go to a phone next.</p>
+<p>That's enough for lesson one. You don't need to open any code yet.</p></details>
+<details><summary>2 &nbsp; Give the phone one job</summary>
+<p>Connect the phone to the same private Wi-Fi. Scan the host's QR code with the phone camera. On an iPhone, open the page in Safari. Tap <b>Join &amp; enable sound</b>. Keep it visible and the screen awake.</p>
+<p>The laptop should now show two speakers. Click <b>Play test</b>. Turn only the laptop's individual volume down to zero. The phone should continue. Restore the volume, then move the master slider. It changes both.</p>
+<p>If the two clicks sound like an echo, that is useful information. Listening alone cannot prove a millisecond result.</p></details>
+<details><summary>3 &nbsp; What runs when I open the app?</summary>
+<p>Open the extracted folder in VS Code. Read the line <code>python start.py</code> in <code>START.cmd</code>. The launcher runs the same command you'd type in PowerShell.</p>
+<p>In <code>start.py</code> find <code>webbrowser.open(url)</code>. That's the moment the host page opens. The address starting with <code>127.0.0.1</code> points back to the laptop. The QR uses a different address which phones can reach.</p>
+<p>Close the black terminal window. The room disappears. Reopen it and a new room code is created. The laptop was the server the whole time.</p></details>
+<details><summary>4 &nbsp; Make your first change</summary>
+<p>Stop the server. Open <code>host/room.py</code>. Find <code>self.master = 55</code>. Change 55 to 35 and save. Start the app again. Look at the master slider before you touch it.</p>
+<p>You changed a Python value and saw the browser reflect it. The server sends this number to every speaker. Put it back when you are done.</p></details>
+<details><summary>5 &nbsp; Follow one click</summary>
+<p>Open <code>host/sound.py</code>. <code>pulse()</code> creates a short test sound. <code>signal()</code> usually returns silence. Every 25th block is a click.</p>
+<p>One block covers 40 milliseconds. Twenty-five of those blocks make one second. For a slower click, change <code>1000 // BLOCK_MS</code> to <code>2000 // BLOCK_MS</code>, then restart. Restore it before measuring.</p>
+<p>The host sends each block through a WebSocket. Think of that as one connection that stays open for the whole session. <code>receiver/app.js</code> passes the block to <code>Player.receive()</code> in <code>receiver/engine.js</code>.</p></details>
+<details><summary>6 &nbsp; Why wait before playing?</summary>
+<p>Imagine one phone gets a click after 12 ms and another gets it after 55 ms. If each immediately played the sound, you'd get a 43 ms gap. Instead the laptop gives both a future play time. Both phones can be early and wait.</p>
+<p>The shared buffer starts near half a second. That number describes the planned wait. Your goal of 10 ms describes the difference between speakers. They are separate measurements.</p>
+<p>Set your phone's <b>Delay</b> to +150 ms. Listen, then reset it to 0. You just created and removed a deliberate echo.</p></details>
+<details><summary>7 &nbsp; How do the clocks agree?</summary>
+<p>Every device starts its stopwatch at a different time. The phone sends a ping and the host replies. The phone estimates the offset between their stopwatches using several of the fastest replies. The number marked <b>round trip</b> measures a message going there and back.</p>
+<p>In <code>receiver/engine.js</code>, <code>Clock.observe()</code> estimates this offset. <code>contextTarget()</code> converts a deadline to the browser's audio clock. <code>schedule()</code> adjusts playback speed slightly to keep consecutive blocks lined up. The hardware can still introduce error.</p></details>
+<details><summary>8 &nbsp; Play your own audio</summary>
+<p>Pick <b>Audio file</b> and select the included <code>experiments/channel-check.wav</code> or a short MP3 or WAV that you can share. Press <b>Play file</b>. The laptop reads the file locally. <code>receiver/capture.js</code> makes little blocks of audio. They travel to Python, then to each speaker. No file gets uploaded to a cloud service.</p>
+<p>For microphone or shared tab audio, grant permission only when you want to broadcast. For tab capture choose another tab and enable audio. The app sends only its sound. The laptop monitor mutes in these two modes to reduce feedback. Stop ends capture.</p></details>
+<details><summary>9 &nbsp; Measure what reaches the microphone</summary>
+<p>Use the laptop and one phone, with Bluetooth off. Place the speakers at similar distances from the laptop mic if possible. Pick <b>Measure</b> beside the phone and stay quiet. Allow the laptop microphone. It listens for two different sweeps. This recording stays in that tab and is discarded after analysis.</p>
+<p>Positive means the phone reached the mic later. A negative delay setting makes it play earlier. Apply a suggested adjustment only if the result repeats. Measure again and save the CSV. A built-in mic often sits closer to the laptop speakers, which affects this result.</p>
+<p>The result reflects this room, position, pair of devices and short test. It cannot establish long-term sync across every speaker.</p></details>
+<details><summary>Help &nbsp; I can't hear both devices</summary>
+<p>Check each device's media volume, the master and individual sliders, and the selected audio output. On iPhone try turning Silent mode off, then tap <b>Enable sound</b> if shown. Keep the page in front.</p>
+<p>If the phone can't load the page, check that you're on the same non-guest Wi-Fi, allow Python only on private networks, and compare the displayed address with your Wi-Fi IPv4 address in <code>ipconfig</code>. See <code>START_HERE.txt</code> for the exact steps.</p></details>
+</main></body></html>
