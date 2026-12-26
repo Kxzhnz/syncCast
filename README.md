@@ -174,7 +174,13 @@ When reporting playback issues, include your device model, operating system, bro
 
 ## License
 
-Project licensing is pending. Third-party components retain their respective licenses, available in the `vendor/` directory.
+SyncCast is licensed under the GNU Affero General
+Public License v3.0 (AGPL-3.0).
+
+See [LICENSE](LICENSE) for details.
+
+Third-party components retain their respective
+licenses, available in the vendor/ directory.
 
 ## Developer
 
