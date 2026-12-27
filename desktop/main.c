@@ -1,4 +1,10 @@
 // SyncCast Desktop 0.5, portable Win64 GUI. All phone assets live in the EXE.
+/*
+ * SyncCast
+ * Copyright (C) 2026 Kishan K S
+ *
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 #include "win.h"
 #include "qr.h"
 #include "shared.h"
