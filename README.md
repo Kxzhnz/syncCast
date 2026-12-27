@@ -1,193 +1,138 @@
 # SyncCast
 
-**Turn your everyday devices into a connected wireless speaker system.**
+**Turn the devices you already own into a wireless speaker network.**
 
-SyncCast is an experimental software-defined audio network that enables multiple devices connected to the same local Wi-Fi network to reproduce audio from a single host.
+SyncCast streams audio from a Windows computer to multiple phones over a shared Wi-Fi network. It was created for gatherings where friends want to play the same audio through their own devices without buying additional speakers.
 
-No additional hardware. No mandatory cloud services. No internet connection required for local audio streaming.
-
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+[![Version](https://img.shields.io/badge/version-0.5%20preview-blue)](https://github.com/Kxzhnz/syncCast/tree/development/v0.5)
+![License](https://img.shields.io/badge/license-GPL%20v3-blue)
+![Platform](https://img.shields.io/badge/host-Windows%20x64-informational)
 ![Status](https://img.shields.io/badge/status-experimental-orange)
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Platform](https://img.shields.io/badge/host-Windows-lightgrey)
 
-## Features
+## Current version
 
-- Multi-device wireless audio streaming
-- QR code and session code pairing
-- Windows host with browser-based receivers
-- Distributed clock synchronisation
-- Continuous clock drift correction
-- Adaptive jitter buffering
-- Individual and master volume controls
-- Stereo channel assignment
-- Experimental surround sound
-- Acoustic calibration
-- Browser tab audio capture
-- Automatic reconnection
-- Offline local network operation
+**v0.5 — Encrypted Transport Preview**
 
-## Latency Modes
+The native Windows host and browser-based receivers have been tested by the project maintainer with an iPhone and an Android phone. Initial listening tests found no noticeable delay in Fast mode. Physical speaker timing, sustained performance and larger rooms still need controlled measurement.
 
-| Mode | Initial Buffer | Purpose |
+This branch contains source code for the desktop preview. A public downloadable Windows release has not been prepared yet.
+
+## What you can do
+
+- Broadcast local audio files or permitted Windows system audio to several devices.
+- Join from an iOS or Android browser by scanning a QR code.
+- Approve, deny, remove and lock receivers from the native desktop host.
+- Change master volume, individual receiver volume, stereo channel and receiver delay.
+- Synchronise audio against a shared playback clock with continuous drift correction.
+- Operate on a trusted local Wi-Fi network without cloud services or mandatory internet access.
+- Encrypt application audio and control records with per-connection AES-256-GCM keys, authenticated key exchange and replay checks.
+
+## Latency settings
+
+| Mode | Target buffer | Recommended use |
 |---|---:|---|
-| Stable | 520 ms | Reliable playback |
-| Balanced | 150 ms | Everyday listening |
-| Experimental | 80 ms | Low-latency experimentation |
+| Safe | 240 ms | Unstable network |
+| Party | 100 ms | Everyday playback |
+| Fast | 60 ms | Stable network and responsive devices |
 
-Buffer values are initial targets, not measured end-to-end latency.
+These figures are configured playback-buffer targets. They do not measure end-to-end latency or the difference between physical speakers. The engineering goal is less than 10 ms measured inter-device playback difference, with further optimisation towards 5 ms if practical.
 
-## Getting Started
+## Getting started
 
-### Requirements
+### For testers
 
-- Windows computer
-- Python 3
-- Chrome or Microsoft Edge
-- iOS or Android receiver devices
-- Shared local Wi-Fi network
+Requirements:
 
-### Installation
+- Windows 10 or 11, x64, with a working audio output and Media Foundation.
+- iOS or Android devices with modern browsers.
+- A trusted local Wi-Fi network that allows devices to communicate.
 
-Clone the repository:
+If you have received the portable preview package from the maintainer:
+
+1. Extract the entire package and open `SyncCast.exe`.
+2. Click **Start party**. Allow private network access if Windows requests it.
+3. Scan the QR code on your phone and tap **Join & enable sound**.
+4. Match the request number on both devices and approve the connection from the desktop.
+5. Try **Test clicks** at low volume. Choose **Play file** or **PC audio** to stream permitted audio.
+6. Keep receiver pages visible with the screen awake. Start with Party mode and try Fast if playback is stable.
+
+The portable executable does not require Python, Node.js or a browser on the host. It is unsigned. Keep Windows security protections enabled.
+
+### For developers
+
+Clone the preview branch:
 
 ```bash
-git clone https://github.com/Kxzhnz/syncCast.git
-cd syncCast
+git clone --branch development/v0.5 https://github.com/Kxzhnz/syncCast.git
+cd syncCast/desktop
 ```
 
-On Windows, double-click `START.cmd`.
-
-Alternatively:
+The current build script targets x86-64 Linux with Python 3, GCC and GNU binutils supporting the i386pep linker. WSL with these tools is an option on Windows.
 
 ```bash
-python start.py
+python3 build.py
 ```
 
-Required Python dependencies are bundled with the project.
+The native Windows executable is generated in `desktop/build/SyncCast.exe`. See the [desktop development guide](desktop/README.md) for verification commands and implementation details.
 
-### Connecting Speakers
-
-1. Launch SyncCast on the host computer.
-2. Connect receiver devices to the same Wi-Fi network.
-3. Scan the QR code displayed on the dashboard.
-4. Open the receiver page in a supported browser.
-5. Enable audio playback.
-6. Select an audio source on the host.
-
-## Supported Audio Sources
-
-- Local audio files
-- Generated test signals
-- Browser tab audio, including YouTube where permitted
-- Microphone input in supported secure contexts
-
-Native Windows system audio capture is planned.
+The root `START.cmd` and Python source preserve the earlier v0.2 browser-host prototype.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Audio Source] --> B[Host Audio Processing]
-    B --> C[Session and Clock Engine]
-    C --> D[Local Wi-Fi Transport]
-    D --> E[Windows Receiver]
-    D --> F[iOS Receiver]
-    D --> G[Android Receiver]
-    E --> H[Scheduled Playback]
-    F --> I[Scheduled Playback]
-    G --> J[Scheduled Playback]
+    A["Local file or Windows audio output"] --> B["Native Windows host"]
+    B --> C["10 ms timestamped stereo PCM"]
+    C --> D["Per-connection authenticated encryption"]
+    D --> E["Phone browser receivers"]
+    E --> F["Clock correction and scheduled playback"]
 ```
 
-## Technology Stack
+The host captures or decodes audio, attaches a target playback time to each block, then encrypts it for each receiver. Receivers continuously estimate clock differences and schedule audio against their local audio clocks.
 
-- Python
-- JavaScript
-- HTML and CSS
-- Web Audio API
-- WebSockets
-- PCM audio streaming
-- QR-based pairing
+For system audio capture, Windows may already be playing the audio before SyncCast distributes it. A local file gives SyncCast more control over laptop playback timing.
 
-## Project Structure
+## Security status
 
-```text
-syncCast/
-├── host/          # Host server and audio processing
-├── receiver/      # Browser receiver and dashboard
-├── experiments/   # Engineering experiments
-├── measurements/ # Experimental measurements
-├── tests/         # Automated tests
-├── docs/          # Technical documentation
-├── vendor/        # Bundled dependencies
-├── start.py
-├── START.cmd
-└── README.md
-```
+**Private trusted Wi-Fi only.** The v0.5 transport encrypts application audio and control messages. The receiver webpage itself is still delivered over HTTP, so an active network attacker could modify the page or steal the invitation. The experimental protocol does not replace authenticated HTTPS, and it has not undergone an independent security audit.
 
-## Engineering Goals
+- Use the QR invitation or its full 32-character key. Six-digit pairing was removed in v0.5.
+- Verify requests, approve only known devices and lock the room after pairing.
+- Avoid public Wi-Fi, sensitive audio, and forwarding TCP port 8766 to the internet.
+- Never commit credentials, invitation keys, private certificates or private recordings.
 
-- Inter-device playback difference below 10 ms
-- Experimental stretch target below 5 ms
-- Reliable continuous playback
-- Automatic acoustic calibration
-- Low CPU and battery consumption
-- Cross-platform native audio engines
+See the [security design and benchmarks](desktop/SECURITY.md) for details and limitations.
 
-These are research and development targets, not verified performance guarantees.
+## Development roadmap
 
-## Roadmap
-
-- [x] Local network audio streaming
-- [x] Browser-based receivers
-- [x] QR code pairing
-- [x] Adaptive latency modes
-- [x] Individual speaker controls
-- [ ] Improved automatic calibration
-- [ ] Verified sub-10 ms synchronisation
-- [ ] Native Windows system audio capture
-- [ ] Encrypted communication
-- [ ] Native Android application
-- [ ] Native iOS application
-- [ ] Commercial SDK
-
-## Known Limitations
-
-- Playback synchronisation varies between devices.
-- Browser audio pipelines introduce additional latency.
-- YouTube source audio may play ahead of connected receivers.
-- Background playback depends on browser and operating system restrictions.
-- Firewall configuration may be required.
-- Guest Wi-Fi networks may prevent device communication.
-
-## Security
-
-SyncCast is currently an experimental prototype intended for trusted private networks.
-
-Local communication is not encrypted by default. Do not expose the server directly to the internet or use it to transmit sensitive audio.
+- [x] Multi-device audio streaming
+- [x] Native Windows host
+- [x] Host approval and session revocation
+- [x] Experimental encrypted application transport
+- [ ] Authenticated HTTPS/WSS receiver delivery
+- [ ] Measured speaker synchronisation and long-duration testing
+- [ ] Adaptive buffering and automatic acoustic calibration for the desktop host
+- [ ] Native mobile receivers and background playback
+- [ ] Signed Windows distribution and public release
 
 ## Contributing
 
-Bug reports, compatibility feedback and performance measurements are welcome through GitHub Issues.
-
-When reporting playback issues, include your device model, operating system, browser, latency mode and observed behaviour.
+Feedback and reproducible bug reports are welcome. Open a [GitHub issue](https://github.com/Kxzhnz/syncCast/issues) with the version, device models, browsers, selected buffer mode, and steps to reproduce the problem. For security-sensitive reports, avoid posting private invitations or working exploit details publicly.
 
 ## License
 
-SyncCast is licensed under the GNU Affero General
-Public License v3.0 (AGPL-3.0).
+SyncCast's original project code is licensed under the **GNU General Public License, version 3 (GPL v3)**. See the unmodified [LICENSE](LICENSE) for the full terms.
 
-See [LICENSE](LICENSE) for details.
+The license permits use, study, modification and redistribution, including commercial use, subject to its conditions. Third-party components retain their own licenses and copyright notices.
 
-Third-party components retain their respective
-licenses, available in the vendor/ directory.
+- [Legacy dependencies](vendor/NOTICE.txt)
+- [node-forge license](desktop/third_party/node-forge/LICENSE)
+- [ws license](desktop/third_party/ws/LICENSE)
 
-## Developer
+## Author
 
-Developed by Kishan K S.
+Developed and maintained by **Kishan K S**.
 
 GitHub: [Kxzhnz](https://github.com/Kxzhnz)
 
----
-
-Built to explore distributed systems, real-time networking, digital audio processing and cross-device synchronisation.
+Built to learn and apply real-time audio engineering, distributed clock synchronisation, networking and security through practical software.

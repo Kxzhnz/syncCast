@@ -3,7 +3,7 @@
 Start with the executable in the portable package. No installation or Python needed to use it. Everything under this desktop directory builds the new host. The parent directory preserves the user's SyncCast v0.2 snapshot, including vendor notices and the original web host. Its startup scripts and documentation refer to the older version.
 
 ## Security preview
-See ../../SECURITY.md in the portable package, or SECURITY.md in this directory, for protocol details, benchmark and threat model. Run the admission tests in READ-ME-FIRST.txt. Use only private trusted Wi-Fi.
+See [SECURITY.md](SECURITY.md) for protocol details, benchmark and threat model. Run the admission tests in READ-ME-FIRST.txt. Use only private trusted Wi-Fi.
 
 ## Read the code in this order
 
@@ -23,7 +23,7 @@ python3 build.py
 
 ## Development checks
 
-The following checks use Node, libzbar.so.0, OpenSSL development headers and the parent's bundled websockets library. The protocol harness replaces Windows sockets and clock calls with Linux equivalents. It does not test the Windows loader, desktop window, Windows audio APIs, Safari or physical speakers.
+The following checks use Node, libzbar.so.0, OpenSSL development headers and the included ws test dependency. The protocol harness replaces Windows sockets and clock calls with Linux equivalents. It does not test the Windows loader, desktop window, Windows audio APIs, Safari or physical speakers.
 
 ```sh
 gcc tests/qrtest.c -o build/qrtest
@@ -38,4 +38,4 @@ node --test tests/phone.test.mjs
 
 ## Before publishing
 
-Run on Windows and check the QR with real phones, repeated start and stop, changing networks, delayed packets and a sustained track. Measure speaker skew separately from playback latency. Review the inherited licensing discrepancy before publishing. The source snapshot's LICENSE contains GPL v3 while its README names AGPL v3. Both original files are included unchanged.
+Run on Windows and check the QR with real phones, repeated start and stop, changing networks, delayed packets and a sustained track. Measure speaker skew separately from playback latency. The project uses GNU GPL v3, as stated in the root README and LICENSE. Preserve third-party notices and review dependency provenance before publishing.
