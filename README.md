@@ -1,3 +1,13 @@
+## Latest Development Preview
+
+SyncCast v0.5 introduces a native Windows
+desktop application, host-controlled access,
+QR pairing and experimental encrypted transport.
+
+[Explore SyncCast v0.5](https://github.com/Kxzhnz/syncCast/tree/development/v0.5)
+
+The main branch currently contains v0.2.
+
 # SyncCast
 
 **Turn the devices you already own into a wireless speaker network.**
@@ -128,6 +138,14 @@ The license permits use, study, modification and redistribution, including comme
 - [Legacy dependencies](vendor/NOTICE.txt)
 - [node-forge license](desktop/third_party/node-forge/LICENSE)
 - [ws license](desktop/third_party/ws/LICENSE)
+
+## Copyright and License
+
+Copyright © 2026 Kishan K S.
+
+Licensed under the GNU General Public License v3.0.
+
+See [LICENSE](LICENSE) for details.
 
 ## Author
 
