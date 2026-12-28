@@ -113,6 +113,70 @@ For system audio capture, Windows may already be playing the audio before SyncCa
 
 See the [security design and benchmarks](desktop/SECURITY.md) for details and limitations.
 
+## Network Requirements
+
+SyncCast currently operates over a local area network (LAN).
+
+- Internet access is not required.
+- The host and receivers must be on the same
+  reachable local network.
+- Both Wi-Fi and Ethernet connections are supported
+  where network configuration permits.
+- Networks with client isolation may prevent
+  devices from connecting.
+
+Devices connected to separate, isolated networks
+cannot currently establish a SyncCast session.
+
+## Current Development Status — v0.5
+
+- Real-time Windows system audio capture
+- Browser-based audio receivers
+- Android, iOS and desktop browser compatibility
+- QR-based session pairing
+- Host-controlled device approval
+- Device removal and session locking
+- AES-256-GCM encrypted audio transport
+- Offline operation over a local network
+
+SyncCast has been tested by independent users.
+Precise inter-device synchronisation measurements
+are still pending.
+
+## Future Development
+
+We are exploring ways to remove the dependency
+on an existing shared local network.
+
+Planned research includes:
+
+- Automatic nearby device discovery
+- Direct device-to-device connectivity
+- Router-independent communication
+- Cross-network connectivity
+- Adaptive connection selection
+- Improved cross-platform compatibility
+- Per-device latency calibration
+- Secure HTTPS/WSS connections
+
+These features are under consideration and are
+not available in the current release.
+
+## Security Notice
+
+The current encrypted preview is intended for
+trusted local networks. Audio transport is
+encrypted, but the receiver webpage is served
+over HTTP.
+
+## Project Philosophy
+
+SyncCast aims to turn everyday devices into
+a synchronised wireless audio system without
+requiring proprietary speakers, mandatory
+cloud services or an internet connection
+for local playback.
+
 ## Development roadmap
 
 - [x] Multi-device audio streaming
